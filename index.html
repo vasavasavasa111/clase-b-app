@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Licencia Clase B</title>
+<title>Bank</title>
 <style>
 :root{
   --bg:#f4f6f9; --card:#ffffff; --ink:#1b2430; --muted:#5d6b7c; --line:#dfe4ea;
@@ -94,7 +94,9 @@ details.seen .card{margin:8px 0 0}
 input.key{font:inherit;width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0}
 </style>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#16804a">
+<meta name="apple-mobile-web-app-title" content="Bank">
+<meta name="application-name" content="Bank">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1128,7 +1130,7 @@ const start = store.get('cb_mode', 'train');
   }
   view.innerHTML = '<div class="card muted">Загрузка…</div>';
   let buf;
-  try { buf = new Uint8Array(await (await fetch('data.enc?v=fefa9b2899')).arrayBuffer()); }
+  try { buf = new Uint8Array(await (await fetch('data.enc?v=842cd0dac6')).arrayBuffer()); }
   catch(e) { view.innerHTML = '<div class="card">Нет данных. Откройте приложение один раз с интернетом.</div>'; return; }
   window.OCR_BASE = 'ocr-5.1.1/'; window.SDK_URL = 'vendor/anthropic-sdk-1.3.0.js'; window.VOICE_BASE = 'vendor/voice-1/'; window.MANUAL_C = 'vendor/lnc-motociclistas-1.txt';
   const run = d => { photos(d.key); hidden.forEach(x => x.style.visibility = ''); startApp(d.q, d.img, d.ch);

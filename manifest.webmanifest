@@ -1,11 +1,11 @@
 {
- "name": "Licencia Clase B · ES/RU",
- "short_name": "Clase B",
+ "name": "Bank",
+ "short_name": "Bank",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#f4f6f9",
- "theme_color": "#2563eb",
+ "theme_color": "#16804a",
  "lang": "ru",
  "icons": [
   {

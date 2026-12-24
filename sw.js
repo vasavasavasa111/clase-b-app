@@ -1,9 +1,9 @@
 
-const CACHE = 'clase-b-842cd0dac6', PHOTOS = 'clase-b-photos';
-const SHELL = ['./', './index.html', './data.enc?v=842cd0dac6', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'clase-b-1e65f6eb6c', PHOTOS = 'clase-b-photos';
+const SHELL = ['./', './index.html', './data.enc?v=1e65f6eb6c', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
 self.addEventListener('activate', e => e.waitUntil(
-  caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== PHOTOS).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('clase-b-') && k !== CACHE && k !== PHOTOS).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 // network first (so new builds arrive), cache when offline or the network is slow
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
